@@ -8,6 +8,5 @@ const album = {
     {title: "Alien Lollipop", duration: 81, file: "assets/music/Alien_lollipop.m4a", description: ""},
     {title: "Alex Distrack Wizard", duration: 149, file: "assets/music/Alex_distrack_wizard.m4a", theme: "wizard", description: "alex with the wizzy"},
     {title: "The Final Broadcast", duration: 208, file: "assets/music/The_Final_Broadcast.m4a", description: ""},
-
   ]
 };
