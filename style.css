@@ -52,9 +52,9 @@ body[data-track-theme="void"] {
   inset: 0;
   opacity: 0;
   background:
-    radial-gradient(ellipse at 150% 46%, #cf873d 0%, #995922 15%, #58301b 34%,
-      #2a1714 54%, transparent 79%),
-    linear-gradient(112deg, #131319 8%, #0a070a 43%, #25140e 100%);
+    radial-gradient(ellipse at 200% 45%, #cf873d 0%, #995922 15%, #58301b 25%,
+      #2a1714 55%, transparent 80%),
+    linear-gradient(112deg, #131319 10%, #0a070a 45%, #25140e 100%);
   transition: opacity 1.3s ease;
 }
 body[data-track-theme="void"] .sky-void {
@@ -82,7 +82,7 @@ body[data-track-theme="restoration"] .sky-restoration {
   opacity: 1;
 }
 body[data-track-theme="restoration"] .sky-restoration::before {
-  animation: restoration-drift 14s linear infinite;
+  animation: restoration-drift 5s linear infinite;
 }
 body[data-track-theme="restoration"] .sky > .sky-twinkles,
 body[data-track-theme="restoration"] .sky::before,
@@ -110,15 +110,15 @@ body[data-track-theme="restoration"] .sky-streaks {
   transform: translateX(-100%) scaleX(0.1);
 }
 body[data-track-theme="restoration"] .sky-streaks span {
-  animation: restoration-streak var(--speed) var(--phase) linear infinite;
+  animation: restoration-streak calc(var(--speed) * 0.5) calc(var(--phase) * 0.5) linear infinite;
 }
 @keyframes restoration-drift {
   to { transform: translateX(1280px); }
 }
 @keyframes restoration-streak {
-  0% { transform: translateX(-100%) scaleX(0.1); opacity: 0; }
+  0% { transform: translateX(-100%) scaleX(0.5); opacity: 0; }
   18% { opacity: 0.5; }
-  65% { transform: translateX(62vw) scaleX(0.8); opacity: 0.75; }
+  65% { transform: translateX(62vw) scaleX(2.0); opacity: 0.75; }
   100% { transform: translateX(102vw) scaleX(1.2); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -198,6 +198,123 @@ body[data-track-theme="wizard"] .sky-wizard {
     top: 56%;
     right: -120px;
   }
+}
+/* Constellations. Faint star charts blend into the sky, with 29 tucked near the top. */
+.sky-constellations {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    url("assets/constellation-29.svg") right 17vw top 14vh / clamp(40px, 5vw, 66px) auto no-repeat,
+    url("assets/constellations.svg") center top / max(680px, 100vw) auto repeat-y,
+    url("assets/sky.png") center top repeat var(--ground);
+  transition: opacity 1.3s ease;
+}
+body[data-track-theme="constellations"] .sky-constellations {
+  opacity: 1;
+}
+/* Beyond the Stars. The satellite follows the horizon in image coordinates. */
+body[data-track-theme="beyond-stars"] {
+  --ground: #061427;
+  --panel: #08182a;
+  --ink: #edf5ff;
+  --gold: #f5cc86;
+  --muted: #b7c9db;
+  --rule: #38516a;
+  --track-active: #172e46;
+}
+.sky-beyond {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: #061427;
+  transition: opacity 1.4s ease;
+}
+body[data-track-theme="beyond-stars"] .sky-beyond {
+  opacity: 1;
+}
+.beyond-earth {
+  position: absolute;
+  inset: 50% auto auto 0;
+  width: max(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+  background:
+    linear-gradient(180deg, #05112345, transparent 34%, #040e1c55),
+    url("assets/beyond-earth-horizon.jpg") center / cover no-repeat;
+}
+.beyond-moon {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: 19%;
+  width: clamp(24px, 4vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("assets/beyond-moon.png") center / cover no-repeat;
+  box-shadow: 0 0 22px #cad9f324;
+}
+.beyond-satellite {
+  position: absolute;
+  left: 19%;
+  top: 54%;
+  width: 26px;
+  height: 7px;
+  transform: translate(calc(-50% - clamp(12px, 2vw, 30px)), calc(-50% - 12px)) rotate(-19deg);
+  background: repeating-linear-gradient(90deg, #80a8cb 0 2px, #355675 2px 3px);
+  border: 1px solid #bbd1dc99;
+  box-shadow: 0 0 10px #b3d9ff3b;
+}
+.beyond-satellite::after {
+  content: "";
+  position: absolute;
+  inset: -3px 8px;
+  background: linear-gradient(120deg, #f1e5c4, #717788);
+  border-radius: 2px;
+}
+body[data-track-theme="beyond-stars"] .beyond-satellite {
+  animation: beyond-satellite-orbit 19s linear infinite;
+}
+@keyframes beyond-satellite-orbit {
+  0% { left: 10%; top: 105%; opacity: 0; }
+  12% { left: 12%; top: 84%; opacity: 1; }
+  26% { left: 16%; top: 65%; }
+  39% { left: 22%; top: 47%; }
+  52% { left: 30%; top: 30%; }
+  66% { left: 40%; top: 16%; opacity: 1; }
+  79% { left: 52%; top: 5%; }
+  92%, 100% { left: 66%; top: -5%; opacity: 0; }
+}
+/* The Final Broadcast. The supplied Saturn and dunes composition fills the sky. */
+.sky-final-broadcast {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, #110a071a, transparent 38%, #130b0759),
+    url("assets/broadcast-pdf-scene.jpg") center / cover no-repeat #090605;
+  transition: opacity 1.5s ease;
+}
+body[data-track-theme="final-broadcast"] .sky-final-broadcast {
+  opacity: 1;
+}
+.broadcast-grain {
+  position: absolute;
+  inset: -12px;
+  opacity: 0.19;
+  mix-blend-mode: soft-light;
+  background: url("assets/broadcast-grain.png") repeat;
+}
+body[data-track-theme="final-broadcast"] .broadcast-grain {
+  animation: broadcast-grain 0.5s steps(1) infinite;
+}
+@keyframes broadcast-grain {
+  20% { transform: translate(-7px, 4px); }
+  40% { transform: translate(3px, -8px); }
+  60% { transform: translate(9px, 6px); }
+  80% { transform: translate(-4px, -3px); }
 }
 /* Sparkle Interlude planet. */
 .sky-saturn {

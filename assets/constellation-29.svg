@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 94 70">
+  <g fill="none" stroke="#c5bcaa" stroke-opacity=".13" stroke-dasharray="7 4" transform="rotate(-14 39 27)" stroke-width="1">
+    <polyline points="7,14 13,7 24,5 33,10 35,19 28,28 17,37 8,47 36,47"/>
+    <polyline points="70,22 67,10 55,6 46,11 43,22 51,30 63,29 70,22 67,36 59,48"/>
+  </g>
+  <g fill="#f1ddbb" fill-opacity=".40" transform="rotate(-14 39 27)">
+    <circle cx="7" cy="14" r="2.1"/>
+    <circle cx="8" cy="47" r="1.4"/>
+    <circle cx="13" cy="7" r="1.4"/>
+    <circle cx="17" cy="37" r="1.4"/>
+    <circle cx="24" cy="5" r="2.1"/>
+    <circle cx="28" cy="28" r="1.4"/>
+    <circle cx="33" cy="10" r="1.4"/>
+    <circle cx="35" cy="19" r="1.4"/>
+    <circle cx="36" cy="47" r="2.1"/>
+    <circle cx="43" cy="22" r="1.4"/>
+    <circle cx="46" cy="11" r="1.4"/>
+    <circle cx="51" cy="30" r="1.4"/>
+    <circle cx="55" cy="6" r="2.1"/>
+    <circle cx="59" cy="48" r="1.4"/>
+    <circle cx="63" cy="29" r="1.4"/>
+    <circle cx="67" cy="10" r="1.4"/>
+    <circle cx="67" cy="36" r="2.1"/>
+    <circle cx="70" cy="22" r="1.4"/>
+  </g>
+</svg>
