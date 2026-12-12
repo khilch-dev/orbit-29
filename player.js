@@ -99,7 +99,14 @@ function togglePlayback() {
 }
 
 toggle.addEventListener("click", togglePlayback);
-get("previous").addEventListener("click", () => select((selected + rows.length - 1) % rows.length, !audio.paused));
+get("previous").addEventListener("click", () => {
+  if (audio.currentTime >= 3) {
+    audio.currentTime = 0;
+    updateTime();
+  } else {
+    select((selected + rows.length - 1) % rows.length, !audio.paused);
+  }
+});
 get("next").addEventListener("click", () => select((selected + 1) % rows.length, !audio.paused));
 seek.addEventListener("input", () => {
   if (!seek.disabled) audio.currentTime = Number(seek.value) / 1000 * audio.duration;

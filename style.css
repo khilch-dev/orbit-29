@@ -60,29 +60,19 @@ body[data-track-theme="void"] {
 body[data-track-theme="void"] .sky-void {
   opacity: 1;
 }
-/* Restoration. */
+/* Restoration. Stars accelerate outward from the center of the flight path. */
 .sky-restoration {
   position: absolute;
   inset: 0;
   overflow: hidden;
   opacity: 0;
-  background: #161312;
+  background:
+    linear-gradient(#100e0db0, #100e0db0),
+    url("assets/sky.png") center / cover no-repeat #161312;
   transition: opacity 0.8s ease;
-}
-.sky-restoration::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 -1280px;
-  background: url("assets/sky.png") left top repeat;
-  mix-blend-mode: screen;
-  filter: grayscale(1);
-  opacity: 0.48;
 }
 body[data-track-theme="restoration"] .sky-restoration {
   opacity: 1;
-}
-body[data-track-theme="restoration"] .sky-restoration::before {
-  animation: restoration-drift 5s linear infinite;
 }
 body[data-track-theme="restoration"] .sky > .sky-twinkles,
 body[data-track-theme="restoration"] .sky::before,
@@ -93,33 +83,34 @@ body[data-track-theme="restoration"] .sky::after {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1.4s ease;
+  transition: opacity 1.35s ease-in;
 }
 body[data-track-theme="restoration"] .sky-streaks {
   opacity: 1;
-  transition-delay: 0.9s;
+  transition-delay: 0.25s;
 }
 .sky-streaks span {
   position: absolute;
-  top: var(--lane);
-  left: 0;
-  width: min(var(--length), 20vw);
-  height: 2px;
+  top: 47%;
+  left: 48%;
+  width: var(--length);
+  height: 1px;
   border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #f4bc7155 70%, #ffe8c1);
-  transform: translateX(-100%) scaleX(0.1);
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, #dca47755 57%, #ffe8c1 98%, transparent);
+  opacity: 0;
+}
+.sky-streaks span:nth-child(4n) {
+  height: 2px;
 }
 body[data-track-theme="restoration"] .sky-streaks span {
-  animation: restoration-streak calc(var(--speed) * 0.5) calc(var(--phase) * 0.5) linear infinite;
-}
-@keyframes restoration-drift {
-  to { transform: translateX(1280px); }
+  animation: restoration-streak var(--period) var(--phase) cubic-bezier(.4, 0, 1, 1) infinite;
 }
 @keyframes restoration-streak {
-  0% { transform: translateX(-100%) scaleX(0.5); opacity: 0; }
-  18% { opacity: 0.5; }
-  65% { transform: translateX(62vw) scaleX(2.0); opacity: 0.75; }
-  100% { transform: translateX(102vw) scaleX(1.2); opacity: 0; }
+  0% { transform: rotate(var(--angle)) translateX(1vmax) scaleX(.025); opacity: 0; }
+  30% { opacity: .5; }
+  72% { opacity: .84; }
+  100% { transform: rotate(var(--angle)) translateX(77vmax) scaleX(1.4); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sky-streaks {
@@ -138,6 +129,75 @@ body[data-track-theme="restoration"] .sky-streaks span {
 body[data-track-theme="jazz"] .sky-jazz {
   opacity: 1;
 }
+/* Warm stage light sways behind the record while dust catches the beam. */
+.sky-jazz::before,
+.sky-jazz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sky-jazz::before {
+  background: conic-gradient(from 140deg at 81% 0%,
+    transparent 0deg, #f3ac6190 18deg, #f3ac611a 38deg, transparent 54deg);
+  mask-image: linear-gradient(#000 0%, #0008 50%, transparent 88%);
+  opacity: .43;
+  transform-origin: 81% 0%;
+}
+.sky-jazz::after {
+  background:
+    radial-gradient(circle at 83% 16%, #ffd5a5 1px, #ef9b4d48 2px, transparent 6px),
+    radial-gradient(circle at 73% 24%, #ffdcaa 1px, transparent 3px),
+    radial-gradient(circle at 91% 33%, #ffe0a9 1px, #e8a25c48 2px, transparent 5px),
+    radial-gradient(circle at 69% 39%, #ffca96 1px, transparent 3px),
+    radial-gradient(circle at 88% 57%, #f9be87 1px, transparent 4px),
+    radial-gradient(circle at 14% 29%, #ecb894 1px, transparent 3px),
+    radial-gradient(circle at 21% 64%, #ffdcaa 1px, #e8a25c48 2px, transparent 5px);
+  opacity: .45;
+}
+body[data-track-theme="jazz"] .sky-jazz::before {
+  animation: jazz-light-sway 11s ease-in-out infinite alternate;
+}
+body[data-track-theme="jazz"] .sky-jazz::after {
+  animation: jazz-dust-drift 7s ease-in-out infinite alternate;
+}
+@keyframes jazz-light-sway {
+  from { transform: rotate(-6deg); opacity: .32; }
+  to { transform: rotate(7deg); opacity: .55; }
+}
+@keyframes jazz-dust-drift {
+  from { transform: translateY(6px); opacity: .27; }
+  to { transform: translateY(-10px); opacity: .65; }
+}
+/* Amber sound waves travel outward from the center of the vinyl. */
+.jazz-wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24vmax;
+  aspect-ratio: 1;
+  border: 1px solid #f3bc80;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #e4a77540;
+  opacity: .16;
+  transform: translate(-50%, -50%) scale(.8);
+}
+.jazz-wave:nth-child(2) { --wave-delay: -2.3s; }
+.jazz-wave:nth-child(3) { --wave-delay: -4.6s; }
+.jazz-wave:nth-child(4) { --wave-delay: -6.9s; }
+body[data-track-theme="jazz"] .jazz-wave {
+  animation: jazz-wave-out 9.2s var(--wave-delay, 0s) linear infinite;
+}
+@keyframes jazz-wave-out {
+  0% { transform: translate(-50%, -50%) scale(.15); opacity: 0; }
+  15% { opacity: .55; }
+  72% { opacity: .16; }
+  100% { transform: translate(-50%, -50%) scale(8.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jazz-wave:nth-child(2) { transform: translate(-50%, -50%) scale(1.5); }
+  .jazz-wave:nth-child(3) { transform: translate(-50%, -50%) scale(2.45); }
+  .jazz-wave:nth-child(4) { transform: translate(-50%, -50%) scale(3.65); }
+}
 .jazz-record {
   position: absolute;
   top: 21%;
@@ -154,6 +214,22 @@ body[data-track-theme="jazz"] .sky-jazz {
     conic-gradient(from 25deg, #121012, #604c40 14%, #141114 24% 51%, #49392e 65%, #121012 78%);
   box-shadow: 0 18px 52px #09060999;
 }
+.jazz-record::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, transparent 54%, #ffd4a23d 62%, transparent 71%);
+  mask-image: radial-gradient(circle, transparent 0 21%, #000 25% 69%, transparent 72%);
+  transform: rotate(-8deg);
+}
+body[data-track-theme="jazz"] .jazz-record::before {
+  animation: jazz-groove-glint 8s ease-in-out infinite alternate;
+}
+@keyframes jazz-groove-glint {
+  from { transform: rotate(-8deg); opacity: .42; }
+  to { transform: rotate(17deg); opacity: 1; }
+}
 .jazz-record::after {
   content: "";
   position: absolute;
@@ -167,6 +243,99 @@ body[data-track-theme="jazz"] .jazz-record::after {
 }
 @keyframes jazz-spin {
   to { transform: rotate(1turn); }
+}
+/* Level 29. Low-resolution sprites and stepped motion evoke a retro space game. */
+body[data-track-theme="level-29"] {
+  --ground: #100c10;
+  --panel: #211514;
+  --rule: #5e3d32;
+  --track-active: #38221b;
+}
+body[data-track-theme="level-29"] .transport .play {
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #9e5836;
+}
+.sky-level-29 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: url("assets/level-29-stars.png") center / cover no-repeat #100c10;
+  image-rendering: pixelated;
+  transition: opacity 1.2s ease;
+}
+body[data-track-theme="level-29"] .sky-level-29 {
+  opacity: 1;
+}
+body[data-track-theme="level-29"] .sky > .sky-twinkles,
+body[data-track-theme="level-29"] .sky::before,
+body[data-track-theme="level-29"] .sky::after {
+  visibility: hidden;
+}
+.level-planet {
+  position: absolute;
+  width: var(--sprite-size);
+  aspect-ratio: 1;
+  background: var(--sprite) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.level-ringed {
+  --sprite: url("assets/level-29-ringed.png");
+  --sprite-size: clamp(168px, 25vw, 360px);
+  top: 8%;
+  right: 8%;
+}
+.level-rust {
+  --sprite: url("assets/level-29-rust.png");
+  --sprite-size: clamp(69px, 11vw, 147px);
+  bottom: 14%;
+  left: 10%;
+}
+.level-blue {
+  --sprite: url("assets/level-29-blue.png");
+  --sprite-size: clamp(46px, 6vw, 82px);
+  bottom: 24%;
+  right: 12%;
+}
+.level-spark {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ffe9be;
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+  opacity: .65;
+}
+.level-spark-high { top: 15%; left: 39%; }
+.level-spark-low { bottom: 19%; right: 29%; }
+body[data-track-theme="level-29"] .level-spark {
+  animation: level-twinkle 3s steps(3, end) infinite alternate;
+}
+body[data-track-theme="level-29"] .level-spark-low {
+  animation-delay: -1.7s;
+}
+@keyframes level-twinkle {
+  from { opacity: .25; scale: .66; }
+  to { opacity: .9; scale: 1; }
+}
+.level-meteor {
+  position: absolute;
+  width: 56px;
+  height: 8px;
+  opacity: 0;
+  transform: rotate(24deg);
+  clip-path: polygon(0 38%, 50% 38%, 50% 25%, 75% 25%, 75% 0, 100% 0, 100% 100%, 75% 100%, 75% 75%, 50% 75%, 50% 63%, 0 63%);
+  background: linear-gradient(90deg, #9b4f3800, #be7752 65%, #ffe6b2 86%);
+}
+.level-meteor-high { top: 11%; left: 12%; --period: 13s; --delay: .7s; }
+.level-meteor-low { top: 67%; left: 62%; --period: 17s; --delay: 3.8s; }
+.level-meteor-middle { top: 34%; left: 72%; --period: 19s; --delay: 7s; }
+body[data-track-theme="level-29"] .level-meteor {
+  animation: level-meteor var(--period) var(--delay) steps(18, end) infinite;
+}
+@keyframes level-meteor {
+  0% { opacity: 0; transform: translate(0, 0) rotate(24deg); }
+  3% { opacity: 1; }
+  10%, 100% { opacity: 0; transform: translate(180px, 80px) rotate(24deg); }
 }
 /* Alex Distrack Wizard. */
 .sky-wizard {
@@ -199,6 +368,78 @@ body[data-track-theme="wizard"] .sky-wizard {
     right: -120px;
   }
 }
+/* Debris enters from several edges and accelerates toward the disk. */
+.descent-debris {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --disk-y: -6vh;
+}
+.descent-debris span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--fragment-size, 13px);
+  aspect-ratio: 1.4;
+  filter: drop-shadow(0 0 7px #ffae646d);
+  opacity: .75;
+  transform: translateY(var(--rest-y, 0vh)) rotate(var(--heading, -12deg));
+}
+.descent-debris span::before,
+.descent-debris span::after {
+  content: "";
+  position: absolute;
+}
+.descent-debris span::before {
+  inset: 0;
+  background: linear-gradient(125deg, #fff0bc, #de8f56 35%, #824329 64%, #352019);
+  clip-path: polygon(18% 0, 70% 8%, 100% 49%, 77% 88%, 31% 100%, 0 68%);
+  transform: rotate(var(--fragment-tilt, 20deg));
+}
+.descent-debris span::after {
+  inset: 38% 74% 32% auto;
+  width: 250%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #ed9f4c10 20%, #ffc182ad);
+}
+.descent-debris span:nth-child(2) {
+  --entry-x: -38vw; --entry-y: -55vh; --heading: 25deg;
+  --rest-y: -12vh; --fragment-size: 20px; --fragment-delay: 2s;
+}
+.descent-debris span:nth-child(3) {
+  --entry-x: -24vw; --entry-y: 56vh; --heading: -32deg;
+  --rest-y: 11vh; --fragment-size: 9px; --fragment-delay: 4s; --fragment-tilt: -24deg;
+}
+.descent-debris span:nth-child(4) {
+  --entry-x: 55vw; --entry-y: -38vh; --heading: 143deg;
+  --rest-y: 4vh; --fragment-size: 14px; --fragment-delay: 6s;
+}
+.descent-debris span:nth-child(5) {
+  --entry-x: 18vw; --entry-y: -55vh; --heading: 64deg;
+  --rest-y: -16vh; --fragment-size: 10px; --fragment-delay: 8s;
+}
+.descent-debris span:nth-child(6) {
+  --entry-x: 53vw; --entry-y: 39vh; --heading: -138deg;
+  --rest-y: 19vh; --fragment-size: 17px; --fragment-delay: 10s; --fragment-tilt: 47deg;
+}
+body[data-track-theme="wizard"] .descent-debris span {
+  animation: descent-fragment 12s var(--fragment-delay, 0s) cubic-bezier(.56, .07, .92, .55) infinite backwards;
+}
+@keyframes descent-fragment {
+  0% {
+    transform: translate(var(--entry-x, -55vw), var(--entry-y, 18vh)) rotate(var(--heading, -12deg));
+    opacity: 0;
+  }
+  20% { opacity: .92; }
+  88% { opacity: .9; }
+  100% {
+    transform: translate(32vw, var(--disk-y)) rotate(var(--heading, -12deg)) scale(.4);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .descent-debris { --disk-y: 6vh; }
+}
 /* Constellations. Faint star charts blend into the sky, with 29 tucked near the top. */
 .sky-constellations {
   position: absolute;
@@ -213,78 +454,279 @@ body[data-track-theme="wizard"] .sky-wizard {
 body[data-track-theme="constellations"] .sky-constellations {
   opacity: 1;
 }
-/* Beyond the Stars. The satellite follows the horizon in image coordinates. */
-body[data-track-theme="beyond-stars"] {
-  --ground: #061427;
-  --panel: #08182a;
-  --ink: #edf5ff;
-  --gold: #f5cc86;
-  --muted: #b7c9db;
-  --rule: #38516a;
-  --track-active: #172e46;
-}
+/* Beyond the Stars. The shared twinkles and meteors play over the galaxy photo. */
 .sky-beyond {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  isolation: isolate;
   opacity: 0;
-  background: #061427;
+  background:
+    linear-gradient(145deg, #74321966, #a346243d 48%, #4b1d1b70),
+    url("assets/beyond-stars-galaxy.jpg") center / cover no-repeat #170d0a;
+  background-blend-mode: color, normal;
   transition: opacity 1.4s ease;
 }
 body[data-track-theme="beyond-stars"] .sky-beyond {
   opacity: 1;
 }
-.beyond-earth {
-  position: absolute;
-  inset: 50% auto auto 0;
-  width: max(100vw, calc(100vh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  transform: translateY(-50%);
-  background:
-    linear-gradient(180deg, #05112345, transparent 34%, #040e1c55),
-    url("assets/beyond-earth-horizon.jpg") center / cover no-repeat;
+body[data-track-theme="beyond-stars"] .sky::before {
+  left: 56%;
+  animation-duration: 19s;
+  animation-delay: 2s;
 }
-.beyond-moon {
-  position: absolute;
-  z-index: 1;
-  top: 16%;
-  left: 19%;
-  width: clamp(24px, 4vw, 62px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: url("assets/beyond-moon.png") center / cover no-repeat;
-  box-shadow: 0 0 22px #cad9f324;
+body[data-track-theme="beyond-stars"] .sky::after {
+  top: 20%;
+  left: 9%;
+  animation-duration: 27s;
+  animation-delay: 9s;
 }
-.beyond-satellite {
+/* Alien Lollipop. Amber stars surround the planet and meteors cross at staggered intervals. */
+.sky-alien {
+  --planet-width: min(113vw, 140vh);
+  --planet-x: 50%;
+  --planet-y: 50%;
   position: absolute;
-  left: 19%;
-  top: 54%;
-  width: 26px;
-  height: 7px;
-  transform: translate(calc(-50% - clamp(12px, 2vw, 30px)), calc(-50% - 12px)) rotate(-19deg);
-  background: repeating-linear-gradient(90deg, #80a8cb 0 2px, #355675 2px 3px);
-  border: 1px solid #bbd1dc99;
-  box-shadow: 0 0 10px #b3d9ff3b;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  background: radial-gradient(ellipse at 82% 21%, #2b170f 0%, #140d0a 27%, #080808 62%);
+  transition: opacity 1.4s ease;
 }
-.beyond-satellite::after {
+body[data-track-theme="alien-lollipop"] .sky-alien {
+  opacity: 1;
+}
+.sky-alien::before,
+.sky-alien::after {
   content: "";
   position: absolute;
-  inset: -3px 8px;
-  background: linear-gradient(120deg, #f1e5c4, #717788);
-  border-radius: 2px;
+  inset: 0;
 }
-body[data-track-theme="beyond-stars"] .beyond-satellite {
-  animation: beyond-satellite-orbit 19s linear infinite;
+.sky-alien::after {
+  inset: auto;
+  top: var(--planet-y);
+  left: var(--planet-x);
+  width: var(--planet-width);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+  background: url("assets/alien-lollipop-planet.jpg") center / contain no-repeat;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(circle closest-side, #000 65%, transparent 94%);
 }
-@keyframes beyond-satellite-orbit {
-  0% { left: 10%; top: 105%; opacity: 0; }
-  12% { left: 12%; top: 84%; opacity: 1; }
-  26% { left: 16%; top: 65%; }
-  39% { left: 22%; top: 47%; }
-  52% { left: 30%; top: 30%; }
-  66% { left: 40%; top: 16%; opacity: 1; }
-  79% { left: 52%; top: 5%; }
-  92%, 100% { left: 66%; top: -5%; opacity: 0; }
+/* A distant saucer hangs above the left edge of the starfield. */
+.alien-ufo {
+  position: absolute;
+  z-index: 1;
+  top: 21%;
+  left: 11%;
+  width: clamp(27px, 3.6vw, 50px);
+  height: 9px;
+  border-radius: 50%;
+  transform: rotate(-9deg);
+  background: linear-gradient(#a9937c, #46362e 58%, #1b1414);
+  box-shadow: 0 3px 11px #e7a25b57;
+}
+.alien-ufo::before {
+  content: "";
+  position: absolute;
+  inset: -6px 27% 50%;
+  border-radius: 50% 50% 20% 20%;
+  background: linear-gradient(135deg, #d5bfa2, #504544 65%, #241b1a);
+}
+.alien-ufo::after {
+  content: "";
+  position: absolute;
+  inset: 56% 18% 12%;
+  background: radial-gradient(circle, #ffca82 0 1px, transparent 1.5px) 0 50% / 7px 100% repeat-x;
+}
+/* Scout ships and radio pulses share the saucer's warm light. */
+.alien-beam {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  width: clamp(80px, 14vw, 180px);
+  height: clamp(85px, 21vh, 240px);
+  background: linear-gradient(#ffe0a7ac, #f69a4f38 45%, transparent);
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%) rotate(8deg);
+  transform-origin: 50% 0;
+  opacity: .36;
+}
+.alien-scout {
+  top: 24%;
+  left: 87%;
+  scale: .68;
+  opacity: .77;
+}
+.alien-scout-far {
+  top: 68%;
+  left: 77%;
+  scale: .44;
+  opacity: .6;
+}
+.alien-signal {
+  position: absolute;
+  top: var(--planet-y);
+  left: var(--planet-x);
+  z-index: 1;
+  width: min(36vw, 380px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-19deg);
+}
+.alien-signal::before,
+.alien-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #eaa86b;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 20px #dd874649;
+}
+body[data-track-theme="alien-lollipop"] .alien-ufo {
+  animation: alien-hover 8s ease-in-out infinite alternate;
+}
+body[data-track-theme="alien-lollipop"] .alien-scout {
+  animation-delay: -3s;
+  animation-duration: 11s;
+}
+body[data-track-theme="alien-lollipop"] .alien-scout-far {
+  animation-delay: -7s;
+}
+body[data-track-theme="alien-lollipop"] .alien-beam {
+  animation: alien-scan 7s ease-in-out infinite;
+}
+body[data-track-theme="alien-lollipop"] .alien-signal::before,
+body[data-track-theme="alien-lollipop"] .alien-signal::after {
+  animation: alien-pulse 7s ease-out infinite;
+}
+body[data-track-theme="alien-lollipop"] .alien-signal::after {
+  animation-delay: -3.5s;
+}
+@keyframes alien-hover {
+  from { transform: translate(0, 0) rotate(-9deg); }
+  to { transform: translate(18px, -9px) rotate(4deg); }
+}
+@keyframes alien-scan {
+  0%, 100% { opacity: .2; transform: translateX(-50%) rotate(18deg); }
+  50% { opacity: .8; transform: translateX(-50%) rotate(-15deg); }
+}
+@keyframes alien-pulse {
+  0% { opacity: 0; transform: scale(.85, .32); }
+  18% { opacity: .42; }
+  85%, 100% { opacity: 0; transform: scale(2.3, 1.15); }
+}
+.alien-meteor {
+  position: absolute;
+  z-index: 1;
+  top: var(--meteor-top);
+  left: var(--meteor-left);
+  width: clamp(42px, 7vw, 90px);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #ffbd7960 58%, #ffe6bf);
+  opacity: 0;
+}
+body[data-track-theme="alien-lollipop"] .alien-meteor {
+  animation: shooting-star var(--meteor-interval) var(--meteor-delay) linear infinite;
+}
+.alien-meteor:nth-child(1) {
+  --meteor-top: 13%;
+  --meteor-left: 14%;
+  --meteor-interval: 17s;
+  --meteor-delay: 1s;
+}
+.alien-meteor:nth-child(2) {
+  --meteor-top: 32%;
+  --meteor-left: 71%;
+  --meteor-interval: 21s;
+  --meteor-delay: 4s;
+}
+.alien-meteor:nth-child(3) {
+  --meteor-top: 64%;
+  --meteor-left: 6%;
+  --meteor-interval: 23s;
+  --meteor-delay: 7s;
+}
+.alien-meteor:nth-child(4) {
+  --meteor-top: 72%;
+  --meteor-left: 60%;
+  --meteor-interval: 29s;
+  --meteor-delay: 11s;
+}
+/* Trajectory. The rocket and dotted route share the same curve. */
+.sky-trajectory {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 62% 65%, #5e35252e, transparent 68%),
+    url("assets/sky.png") center top repeat var(--ground);
+  transition: opacity 1.4s ease;
+}
+body[data-track-theme="trajectory"] .sky-trajectory {
+  opacity: 1;
+}
+.trajectory-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.trajectory-still {
+  display: none;
+}
+/* The wake gets thinner and brighter closer to the rocket. */
+.trajectory-wake {
+  filter: blur(2px);
+}
+.trajectory-planet {
+  position: absolute;
+  width: var(--planet-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: .72;
+  box-shadow: 0 0 24px #bf805c24;
+}
+.trajectory-planet-rust {
+  --planet-size: clamp(24px, 4.6vw, 68px);
+  top: 15%;
+  left: 13%;
+  background: radial-gradient(circle at 30% 30%, #e3a272, #91563a 42%, #241714 77%);
+}
+.trajectory-planet-ice {
+  --planet-size: clamp(13px, 2.5vw, 36px);
+  top: 24%;
+  right: 14%;
+  background: radial-gradient(circle at 29% 24%, #d4c5aa, #6d7678 45%, #17191b 78%);
+}
+.trajectory-planet-ringed {
+  --planet-size: clamp(22px, 4vw, 58px);
+  bottom: 18%;
+  right: 9%;
+  background: radial-gradient(circle at 35% 31%, #edc18b, #ab7653 38%, #281b19 76%);
+}
+.trajectory-planet-ringed::after {
+  content: "";
+  position: absolute;
+  inset: 38% -28%;
+  border: 1px solid #cda576;
+  border-top-color: #cda57635;
+  border-radius: 50%;
+  transform: rotate(-23deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trajectory-flight,
+  .trajectory-wake {
+    display: none;
+  }
+  .trajectory-dots {
+    mask: none;
+  }
+  .trajectory-still {
+    display: inline;
+  }
 }
 /* The Final Broadcast. The supplied Saturn and dunes composition fills the sky. */
 .sky-final-broadcast {
@@ -300,12 +742,20 @@ body[data-track-theme="beyond-stars"] .beyond-satellite {
 body[data-track-theme="final-broadcast"] .sky-final-broadcast {
   opacity: 1;
 }
+.sky-beyond::after,
 .broadcast-grain {
   position: absolute;
   inset: -12px;
   opacity: 0.19;
   mix-blend-mode: soft-light;
   background: url("assets/broadcast-grain.png") repeat;
+}
+.sky-beyond::after {
+  content: "";
+  opacity: 0.24;
+}
+body[data-track-theme="beyond-stars"] .sky-beyond::after {
+  animation: broadcast-grain 0.36s steps(1) infinite;
 }
 body[data-track-theme="final-broadcast"] .broadcast-grain {
   animation: broadcast-grain 0.5s steps(1) infinite;
@@ -655,13 +1105,14 @@ button {
 .deck {
   position: sticky;
   bottom: 0;
+  margin-top: auto;
   background: var(--panel);
   border-top: 1px solid var(--rule);
   z-index: 1;
 }
 .console {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) clamp(96px, 12vw, 150px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) clamp(138px, 15vw, 194px);
   align-items: center;
   gap: clamp(14px, 3vw, 44px);
   min-height: 96px;
@@ -810,8 +1261,8 @@ input:disabled {
   .timeline {
     grid-column: 1;
   }
-  .volume {
-    width: 100%;
+  .deck-options {
+    width: 148px;
   }
   .now img {
     width: 40px;
@@ -910,4 +1361,40 @@ input:disabled {
   .artist-profile {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Background-only mode leaves playback running in the browser window. */
+.deck-options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.deck-options .volume {
+  flex: 1;
+  min-width: 0;
+}
+#background-view {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+#background-view:hover {
+  color: var(--gold);
+}
+.background-only > :is(.masthead, main, .deck, .skip) {
+  visibility: hidden;
+}
+#exit-background {
+  position: fixed;
+  z-index: 5;
+  right: 18px;
+  bottom: 18px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
 }
