@@ -732,15 +732,191 @@ body[data-track-theme="trajectory"] .sky-trajectory {
 .sky-final-broadcast {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   isolation: isolate;
   opacity: 0;
   background:
     linear-gradient(180deg, #110a071a, transparent 38%, #130b0759),
-    url("assets/broadcast-pdf-scene.jpg") center / cover no-repeat #090605;
+    url("assets/broadcast-saturn-dunes.jpg") center / cover no-repeat #090605;
   transition: opacity 1.5s ease;
 }
 body[data-track-theme="final-broadcast"] .sky-final-broadcast {
   opacity: 1;
+}
+/* Offscreen sunlight grazes the right edge and catches dust over the dunes. */
+.sky-final-broadcast::before,
+.sky-final-broadcast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sky-final-broadcast::before {
+  background:
+    radial-gradient(ellipse at 103% 44%, #ffcf84a6, #f0974850 15%, #a94a2524 32%, transparent 59%),
+    radial-gradient(ellipse at 104% 71%, #e079324d, transparent 54%);
+  mix-blend-mode: screen;
+}
+.sky-final-broadcast::after {
+  background: radial-gradient(ellipse at 87% 79%, #ef9f5a42, #bc63252a 25%, transparent 54%);
+  mix-blend-mode: screen;
+}
+.broadcast-dust {
+  position: absolute;
+  inset: 55% -5% -8%;
+  opacity: .44;
+  background:
+    radial-gradient(circle at 13% 41%, #ffce8f 0 1px, transparent 3px),
+    radial-gradient(circle at 29% 72%, #ffc37d 0 1px, transparent 4px),
+    radial-gradient(circle at 46% 40%, #ffdeaa 0 1px, transparent 3px),
+    radial-gradient(circle at 57% 48%, #ec9d5a 0 1px, transparent 3px),
+    radial-gradient(circle at 61% 67%, #ffcf87 0 1.5px, transparent 5px),
+    radial-gradient(circle at 69% 38%, #ffc47d 0 1px, transparent 4px),
+    radial-gradient(circle at 72% 80%, #ffd49d 0 1px, transparent 4px),
+    radial-gradient(circle at 80% 54%, #ffdfab 0 1px, transparent 3px),
+    radial-gradient(circle at 86% 62%, #ffbc68 0 1.5px, transparent 5px),
+    radial-gradient(circle at 92% 40%, #ffd19b 0 1px, transparent 3px),
+    radial-gradient(circle at 95% 76%, #ffe3b6 0 1px, transparent 4px);
+}
+body[data-track-theme="final-broadcast"] .broadcast-dust {
+  animation: broadcast-dust-drift 14s ease-in-out infinite alternate;
+}
+@keyframes broadcast-dust-drift {
+  from { transform: translate(2vw, 1vh); opacity: .32; }
+  to { transform: translate(-4vw, -2vh); opacity: .6; }
+}
+/* Match the photo's framing so stars stay in open sky as the viewport crops. */
+.broadcast-sky {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 54.5% 4.8%, #fff7e8c6, transparent 1.5px),
+    radial-gradient(circle at 11.2% 9.4%, #c7b69b78, transparent 1.2px),
+    radial-gradient(circle at 4.8% 2.3%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 78.5% 2.7%, #fff7e8c6, transparent 1.2px),
+    radial-gradient(circle at 89.2% 6.3%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 94.8% 3.8%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 54.1% 5.4%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 80.0% 9.7%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 73.7% 8.1%, #c7b69b78, transparent 1.5px),
+    radial-gradient(circle at 40.3% 6.9%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 83.6% 4.1%, #fff1dca8, transparent 0.9px),
+    radial-gradient(circle at 54.9% 3.3%, #c7b69b78, transparent 1.2px),
+    radial-gradient(circle at 29.4% 6.9%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 73.1% 8.8%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 4.4% 8.0%, #c7b69b78, transparent 1.2px),
+    radial-gradient(circle at 88.6% 3.1%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 89.1% 9.7%, #fff1dca8, transparent 0.6px),
+    radial-gradient(circle at 74.4% 4.5%, #fff1dca8, transparent 0.6px),
+    radial-gradient(circle at 92.2% 6.1%, #f4c6938c, transparent 0.6px),
+    radial-gradient(circle at 19.4% 5.6%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 5.6% 3.5%, #fff1dca8, transparent 1.2px),
+    radial-gradient(circle at 14.9% 2.9%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 63.9% 5.0%, #f4c6938c, transparent 0.8px),
+    radial-gradient(circle at 22.1% 8.9%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 91.7% 3.8%, #fff1dca8, transparent 0.6px),
+    radial-gradient(circle at 32.4% 16.7%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 28.4% 18.8%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 18.2% 16.8%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 18.1% 12.2%, #c7b69b78, transparent 0.6px),
+    radial-gradient(circle at 18.2% 18.9%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 17.4% 12.5%, #c7b69b78, transparent 0.9px),
+    radial-gradient(circle at 17.9% 16.1%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 10.3% 15.7%, #c7b69b78, transparent 0.6px),
+    radial-gradient(circle at 33.7% 16.9%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 35.1% 16.1%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 9.5% 20.5%, #fff1dca8, transparent 1.2px),
+    radial-gradient(circle at 26.3% 20.2%, #fff7e8c6, transparent 1.2px),
+    radial-gradient(circle at 5.0% 20.3%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 11.1% 12.9%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 29.6% 12.1%, #fff7e8c6, transparent 0.9px),
+    radial-gradient(circle at 37.2% 11.1%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 33.3% 13.3%, #fff7e8c6, transparent 0.8px),
+    radial-gradient(circle at 12.3% 14.4%, #c7b69b78, transparent 1.2px),
+    radial-gradient(circle at 14.1% 17.6%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 7.6% 23.8%, #f4c6938c, transparent 0.6px),
+    radial-gradient(circle at 4.4% 22.6%, #fff7e8c6, transparent 0.9px),
+    radial-gradient(circle at 8.1% 32.2%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 8.7% 50.0%, #fff1dca8, transparent 0.9px),
+    radial-gradient(circle at 7.6% 35.3%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 3.9% 41.6%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 6.1% 33.3%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 7.9% 29.2%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 6.1% 41.8%, #fff1dca8, transparent 1.5px),
+    radial-gradient(circle at 4.4% 57.7%, #fff7e8c6, transparent 1.2px),
+    radial-gradient(circle at 15.4% 49.2%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 14.3% 58.5%, #f4c6938c, transparent 0.8px),
+    radial-gradient(circle at 22.2% 48.1%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 20.9% 63.9%, #fff1dca8, transparent 0.6px),
+    radial-gradient(circle at 25.2% 51.9%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 14.6% 58.5%, #fff7e8c6, transparent 1.5px),
+    radial-gradient(circle at 16.7% 55.1%, #f4c6938c, transparent 0.6px),
+    radial-gradient(circle at 11.5% 59.9%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 13.0% 51.0%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 19.2% 46.4%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 70.7% 21.2%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 70.1% 31.9%, #c7b69b78, transparent 1.2px),
+    radial-gradient(circle at 91.6% 27.3%, #fff7e8c6, transparent 1.5px),
+    radial-gradient(circle at 75.5% 31.3%, #fff7e8c6, transparent 0.9px),
+    radial-gradient(circle at 90.7% 24.2%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 88.1% 11.9%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 85.7% 22.0%, #c7b69b78, transparent 0.8px),
+    radial-gradient(circle at 90.3% 14.6%, #fff7e8c6, transparent 0.9px),
+    radial-gradient(circle at 89.2% 15.2%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 77.9% 15.3%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 80.8% 13.9%, #fff1dca8, transparent 0.9px),
+    radial-gradient(circle at 77.2% 26.3%, #f4c6938c, transparent 0.6px),
+    radial-gradient(circle at 91.9% 20.7%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 97.1% 12.5%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 73.3% 22.7%, #fff7e8c6, transparent 1.5px),
+    radial-gradient(circle at 70.6% 31.0%, #fff1dca8, transparent 1.5px),
+    radial-gradient(circle at 90.1% 12.0%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 97.2% 10.7%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 87.4% 10.0%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 90.7% 15.7%, #f4c6938c, transparent 1.5px),
+    radial-gradient(circle at 76.2% 26.7%, #fff1dca8, transparent 1.5px),
+    radial-gradient(circle at 77.2% 16.8%, #fff1dca8, transparent 0.6px),
+    radial-gradient(circle at 93.4% 54.7%, #f4c6938c, transparent 0.9px),
+    radial-gradient(circle at 93.3% 41.7%, #f4c6938c, transparent 1.2px),
+    radial-gradient(circle at 92.4% 42.6%, #fff7e8c6, transparent 0.6px),
+    radial-gradient(circle at 92.9% 42.0%, #c7b69b78, transparent 1.5px),
+    radial-gradient(circle at 95.8% 56.5%, #fff7e8c6, transparent 1.5px),
+    radial-gradient(circle at 92.9% 41.1%, #fff1dca8, transparent 0.9px),
+    radial-gradient(circle at 93.4% 57.7%, #fff1dca8, transparent 0.8px),
+    radial-gradient(circle at 97.0% 50.9%, #f4c6938c, transparent 1.5px);
+}
+.broadcast-meteor {
+  position: absolute;
+  left: var(--meteor-x, 34%);
+  top: var(--meteor-y, 5%);
+  width: clamp(38px, 7vw, 104px);
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ecad7766 70%, #fff0d1);
+}
+.broadcast-meteor:nth-child(2) {
+  --meteor-x: 74%; --meteor-y: 14%; --meteor-delay: 3.5s; --meteor-period: 19s;
+}
+.broadcast-meteor:nth-child(3) {
+  --meteor-x: 8%; --meteor-y: 48%; --meteor-delay: 6s; --meteor-period: 23s;
+}
+.broadcast-meteor:nth-child(4) {
+  --meteor-x: 20%; --meteor-y: 11%; --meteor-delay: 8.5s; --meteor-period: 21s;
+}
+.broadcast-meteor:nth-child(5) {
+  --meteor-x: 79%; --meteor-y: 28%; --meteor-delay: 11s; --meteor-period: 27s;
+}
+body[data-track-theme="final-broadcast"] .broadcast-meteor {
+  animation: shooting-star var(--meteor-period, 17s) var(--meteor-delay, 1s) linear infinite;
+}
+body[data-track-theme="final-broadcast"] .sky::before,
+body[data-track-theme="final-broadcast"] .sky::after,
+body[data-track-theme="final-broadcast"] .sky > .sky-twinkles {
+  visibility: hidden;
 }
 .sky-beyond::after,
 .broadcast-grain {
