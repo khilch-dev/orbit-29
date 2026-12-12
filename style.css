@@ -1574,3 +1574,127 @@ input:disabled {
   background: var(--panel);
   color: var(--ink);
 }
+
+/* Featured tracks below the artist portrait. */
+.artist-tracks {
+  margin-top: clamp(36px, 6vw, 78px);
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.artist-tracks-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.artist-track-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.artist-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 57px;
+  padding: 10px clamp(10px, 2vw, 20px);
+  border-bottom: 1px solid var(--rule);
+  background: #16121094;
+}
+.artist-track-name {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.artist-track-streams,
+.artist-track time,
+.artist-track-time {
+  color: var(--muted);
+  font: .81rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.artist-track time,
+.artist-track-time {
+  text-align: right;
+}
+.artist-track-more summary {
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  color: var(--gold);
+  cursor: pointer;
+}
+.artist-track-more .show-less,
+.artist-track-more[open] .show-more {
+  display: none;
+}
+.artist-track-more[open] .show-less {
+  display: inline;
+}
+.artist-track-secret {
+  border-top: 1px solid var(--rule);
+}
+.artist-track-secret .artist-track-name {
+  color: var(--gold);
+}
+@media (max-width: 520px) {
+  .artist-track {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+  .artist-track-streams {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .artist-track time,
+  .artist-track-time {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+/* Artwork and a play target for each featured song. */
+.artist-track-play {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.artist-track-play:hover,
+.artist-track-play[aria-pressed="true"] {
+  color: var(--gold);
+}
+.artist-track-art {
+  position: relative;
+  flex: 0 0 48px;
+  background: var(--ground) url("assets/sky.png") center / cover;
+}
+.artist-track-art img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+.artist-track-art::after {
+  content: "▶";
+  position: absolute;
+  inset: auto 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  color: var(--gold);
+  background: #120e0de8;
+  font: 10px system-ui;
+}
+.artist-track-play[aria-pressed="true"] .artist-track-art::after {
+  content: "Ⅱ";
+}

@@ -1,13 +1,13 @@
 // Swap page content while keeping the player and the active background mounted.
 const albumPage = new URL("index.html", location.href);
+let currentPage = pageKey(location);
 const pages = new Map([
-  [albumPage.pathname, { main: document.getElementById("main"), title: document.title }],
+  [currentPage, { main: document.getElementById("main"), title: document.title }],
 ]);
 const pageNames = new Set(["video.html", "merch.html", "artist.html"]);
 const navLinks = [...document.querySelectorAll(".masthead-nav a")];
 const statusMessage = document.getElementById("status");
 let navigationId = 0;
-let currentPage = albumPage.pathname;
 navLinks[0].href = albumPage.href + "#tracks";
 
 function pageKey(url) {
@@ -24,13 +24,22 @@ async function navigate(url, push) {
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       const main = page.getElementById("main");
       if (!main) throw new Error("Page content missing");
-      pages.set(key, { main, title: page.title });
+      pages.set(key, {
+        main,
+        title: page.title,
+        sky: key === albumPage.pathname ? page.querySelector(".sky") : null,
+      });
     }
     if (id !== navigationId) return;
 
     const page = pages.get(key);
     if (key !== currentPage) document.getElementById("main").replaceWith(page.main);
+    if (page.sky && page.sky !== document.querySelector(".sky")) {
+      document.querySelector(".sky").replaceWith(page.sky);
+    }
     currentPage = key;
+    mountTracklist();
+    renderPlayback();
     document.title = page.title;
     navLinks.forEach(link => {
       if (pageKey(new URL(link.href)) === key) link.setAttribute("aria-current", "page");

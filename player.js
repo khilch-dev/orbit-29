@@ -10,36 +10,52 @@ const time = seconds => {
   return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
 };
 
-get("edition").textContent = album.edition;
-const rows = album.tracks.map((track, index) => {
-  const item = document.createElement("li");
-  const button = document.createElement("button");
-  button.className = "track";
-  for (const [className, value] of [
-    ["track-number", String(index + 1).padStart(2, "0")],
-    ["track-title", track.title],
-    ["track-length", time(track.duration)],
-    ["track-icon", "▶"]
-  ]) {
-    const span = document.createElement("span");
-    span.className = className;
-    span.textContent = value;
-    if (className === "track-icon") span.setAttribute("aria-hidden", "true");
-    button.append(span);
-  }
-  button.addEventListener("click", () => index === selected ? togglePlayback() : select(index, true));
-  const details = document.createElement("details");
-  details.className = "track-details";
-  const summary = document.createElement("summary");
-  summary.title = "Song description";
-  summary.setAttribute("aria-label", `Description for ${track.title}`);
-  const description = document.createElement("p");
-  description.textContent = track.description || "Song description coming soon.";
-  details.append(summary, description);
-  item.append(button, details);
-  get("tracklist").append(item);
-  return button;
+function mountTracklist() {
+  const tracklist = get("tracklist");
+  if (!tracklist || tracklist.childElementCount) return;
+  get("edition").textContent = album.edition;
+  album.tracks.forEach((track, index) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.className = "track";
+    for (const [className, value] of [
+      ["track-number", String(index + 1).padStart(2, "0")],
+      ["track-title", track.title],
+      ["track-length", time(track.duration)],
+      ["track-icon", "▶"]
+    ]) {
+      const span = document.createElement("span");
+      span.className = className;
+      span.textContent = value;
+      if (className === "track-icon") span.setAttribute("aria-hidden", "true");
+      button.append(span);
+    }
+    button.addEventListener("click", () => playTrack(index));
+    const details = document.createElement("details");
+    details.className = "track-details";
+    const summary = document.createElement("summary");
+    summary.title = "Song description";
+    summary.setAttribute("aria-label", `Description for ${track.title}`);
+    const description = document.createElement("p");
+    description.textContent = track.description || "Song description coming soon.";
+    details.append(summary, description);
+    item.append(button, details);
+    tracklist.append(item);
+  });
+}
+
+function playTrack(index) {
+  if (index === selected) togglePlayback();
+  else select(index, true);
+}
+
+document.addEventListener("click", event => {
+  const control = event.target.closest(".artist-track-play[data-track-file]");
+  if (!control) return;
+  const index = album.tracks.findIndex(track => track.file === control.dataset.trackFile);
+  if (index !== -1) playTrack(index);
 });
+
 
 function showError() {
   status.textContent = "mb bro song doesnt work";
@@ -75,9 +91,12 @@ function renderPlayback() {
   const playing = !audio.paused && !audio.ended;
   toggle.textContent = playing ? "Ⅱ" : "▶";
   toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
-  rows.forEach((row, index) => {
+  document.querySelectorAll("#tracklist .track").forEach((row, index) => {
     row.setAttribute("aria-current", String(index === selected));
     row.lastElementChild.textContent = index === selected && playing ? "Ⅱ" : "▶";
+  });
+  document.querySelectorAll(".artist-track-play").forEach(control => {
+    control.setAttribute("aria-pressed", String(playing && control.dataset.trackFile === album.tracks[selected].file));
   });
 }
 
@@ -104,10 +123,10 @@ get("previous").addEventListener("click", () => {
     audio.currentTime = 0;
     updateTime();
   } else {
-    select((selected + rows.length - 1) % rows.length, !audio.paused);
+    select((selected + album.tracks.length - 1) % album.tracks.length, !audio.paused);
   }
 });
-get("next").addEventListener("click", () => select((selected + 1) % rows.length, !audio.paused));
+get("next").addEventListener("click", () => select((selected + 1) % album.tracks.length, !audio.paused));
 seek.addEventListener("input", () => {
   if (!seek.disabled) audio.currentTime = Number(seek.value) / 1000 * audio.duration;
 });
@@ -137,7 +156,8 @@ audio.addEventListener("error", () => {
 });
 audio.addEventListener("ended", () => {
   setTrackTheme();
-  if (selected + 1 < rows.length) select(selected + 1, true);
+  if (selected + 1 < album.tracks.length) select(selected + 1, true);
   else renderPlayback();
 });
+mountTracklist();
 select(0, false);

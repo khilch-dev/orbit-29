@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#1f1b1a" />
     <title>Artist · Orbit 29</title>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="tracks.js"></script>
+    <script defer src="player.js"></script>
+    <script defer src="navigation.js"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true"><span class="sky-twinkles"></span></div>
@@ -23,14 +26,108 @@
     </header>
     <main id="main" class="wrap subpage" data-enter>
       <section class="artist-profile" aria-labelledby="artist-name">
-        <img class="cover" src="assets/IMG_3071.jpeg" alt="this is mark" width="1368" height="1370" />
+        <img class="cover" src="assets/image.png" alt="this is mark" width="1368" height="1370" />
         <div>
           <p class="eyebrow"><span></span>meet the artist</p>
-          <h1 id="artist-name">mark truck or burg</h1>
-          <p>yo its me mark, i like angry birds and people names alex</p>
+          <h1 id="artist-name">MARK</h1>
+          <p>lost in space, found in sound</p>
           <a class="label" href="index.html#tracks">Listen to Orbit 29</a>
         </div>
       </section>
+      <section class="artist-tracks" aria-labelledby="artist-tracks-title">
+        <div class="artist-tracks-heading">
+          <h2 id="artist-tracks-title">Featured tracks</h2>
+          <span class="label">streams | length</span>
+        </div>
+        <ul class="artist-track-list">
+          <li class="artist-track">
+            <button class="artist-track-play" type="button" data-track-file="assets/music/sparkle_interlude.m4a" aria-pressed="false">
+              <span class="artist-track-art"><img src="assets/orbit_29.png" width="48" height="48" alt="" /></span>
+              <span class="artist-track-name">Vastness of it all</span>
+            </button>
+            <span class="artist-track-streams">1,340,239</span>
+            <time datetime="PT1M21S">1:21</time>
+          </li>
+          <li class="artist-track">
+            <button class="artist-track-play" type="button" data-track-file="assets/music/Restoration.m4a" aria-pressed="false">
+              <span class="artist-track-art"><img src="assets/sky.png" width="48" height="48" alt="" /></span>
+              <span class="artist-track-name">Bon Voyage</span>
+            </button>
+            <span class="artist-track-streams">222,348 x 3</span>
+            <time datetime="PT2M6S">2:06</time>
+          </li>
+          <li class="artist-track">
+            <button class="artist-track-play" type="button" data-track-file="assets/music/beyond_the_stars.m4a" aria-pressed="false">
+              <span class="artist-track-art"><img src="assets/beyond-stars-galaxy.jpg" width="48" height="48" alt="" /></span>
+              <span class="artist-track-name">Beyond the Stars</span>
+            </button>
+            <span class="artist-track-streams">23,250,233</span>
+            <time datetime="PT1M13S">1:13</time>
+          </li>
+          <li class="artist-track">
+            <button class="artist-track-play" type="button" data-track-file="assets/music/quiet_universe.m4a" aria-pressed="false">
+              <span class="artist-track-art"><img src="assets/constellations.svg" width="48" height="48" alt="" /></span>
+              <span class="artist-track-name">Constellations</span>
+            </button>
+            <span class="artist-track-streams">54,299,918</span>
+            <time datetime="PT1M50S">1:50</time>
+          </li>
+          <li class="artist-track">
+            <button class="artist-track-play" type="button" data-track-file="assets/music/jazzy_junes_interlude.wav" aria-pressed="false">
+              <span class="artist-track-art"><img src="assets/gold-vinyl.jpg" width="48" height="48" alt="" /></span>
+              <span class="artist-track-name">Intestellar FM</span>
+            </button>
+            <span class="artist-track-streams">7</span>
+            <time datetime="PT1M26S">1:26</time>
+          </li>
+        </ul>
+        <details class="artist-track-more">
+          <summary><span class="show-more">See more</span><span class="show-less">See less</span></summary>
+          <div class="artist-track artist-track-secret">
+            <span class="artist-track-name">New-Project-3.m4a</span>
+            <span class="artist-track-streams">29 duodecillion streams</span>
+            <span class="artist-track-time">TBA</span>
+          </div>
+        </details>
+      </section>
     </main>
+    <footer class="deck">
+      <div class="wrap console">
+        <div class="now">
+          <img src="assets/orbit_29.png" alt="" width="48" height="48" />
+          <div>
+            <span class="label">Now playing</span
+            ><strong id="current">Select a track</strong>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="previous" aria-label="Previous track">❮</button>
+          <button id="toggle" class="play" aria-label="Play">▶</button>
+          <button id="next" aria-label="Next track">❯</button>
+        </div>
+        <div class="timeline">
+          <span id="elapsed">0:00</span
+          ><input
+            id="seek"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            disabled
+            aria-label="Playback position"
+          /><span id="duration">0:00</span>
+        </div>
+        <div class="deck-options">
+          <label class="volume">
+            <span class="label" aria-hidden="true">Vol</span>
+            <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+          </label>
+          <button id="background-view" type="button" aria-label="Show background only" title="Show background only">⛶</button>
+        </div>
+        <p id="status" role="status" hidden></p>
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+    </footer>
+    <button id="exit-background" class="label" type="button" hidden>Show controls</button>
   </body>
 </html>
